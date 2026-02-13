@@ -178,9 +178,13 @@ size_t get_all_mem(int include_header_size) {
 void erase_all_mem() {
     // Frees all allocated memory
     if (head != NULL) {
+        int lock_result = pthread_mutex_lock( & mem_mutex);
+        int unlock_result = 0;
+        
         munmap(head, get_all_mem(0x1));
 
         head = NULL;
+        unlock_result = pthread_mutex_unlock( & mem_mutex);
     }
 }
 
@@ -201,4 +205,5 @@ void print_formatted_mem() {
     }
 
     printf("----------------------------------------\n");
+
 }
